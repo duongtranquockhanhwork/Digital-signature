@@ -9,3 +9,7 @@ __pycache__/
 
 # macOS
 .DS_Store
+
+# Slide build tooling
+node_modules/
+.backup_demo_report*/

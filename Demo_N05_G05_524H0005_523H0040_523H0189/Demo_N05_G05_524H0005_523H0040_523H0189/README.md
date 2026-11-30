@@ -16,11 +16,12 @@ server-signed, timestamped receipts kept in a **hash-chained evidence log**.
 | Key confidentiality | Private key generated and encrypted in the browser (PBKDF2 310,000 + AES-256-GCM), never uploaded | Server or database compromise revealing private keys |
 | Account security | Argon2id, hashed session tokens, CSRF tokens, rate limiting, strict Content Security Policy | Password guessing (including the X-Forwarded-For bypass we fixed), CSRF, script injection |
 
-The attack flows and defenses are explained with diagrams in the report (Chapters 3–5). `tests/` contains 21
-automated tests for the signatures, receipts, evidence chain, access control and security fixes.
+The implementation, the step-by-step demonstration and the defenses are described in the report (Sections 3–5,
+`Demo_N05_G05_524H0005_523H0040_523H0189.pdf`). `tests/` contains 21 automated tests for the signatures, receipts,
+evidence chain, access control and security fixes.
 
 ## Requirements
-* Python 3.11+ (tested on Python 3.11.9, macOS and Windows 10). On macOS/Linux use `python3` instead of `python`
+* Python 3.11+ (tested on Python 3.11.9 and 3.13.5; macOS and Windows 10). On macOS/Linux use `python3` instead of `python`
 * A modern browser (Chrome, Edge, Firefox, Safari). Web Crypto needs `http://127.0.0.1` / `localhost` or HTTPS
 * Packages in `requirements.txt` (FastAPI, SQLAlchemy, `cryptography >= 44`, argon2-cffi, ...)
 * Optional: OpenSSL / LibreSSL CLI to check `.sig` files independently
@@ -60,8 +61,8 @@ Sample files: `demo_data/contract-demo.pdf` (original) and `demo_data/contract-d
 
 > These passwords and keys are **public, for testing only**. Demo accounts are disabled automatically when
 > `APP_ENV=production` (the server refuses to start if `SECURESIGN_DEMO_ACCOUNTS=true` in production). Set
-> `SECURESIGN_DEMO_ACCOUNTS=false` to turn them off locally. If you change a demo password in the app, the new one
-> is kept; delete `storage/securesign.db` to reset everything. Run `python demo_data/make_demo_data.py` to
+> `SECURESIGN_DEMO_ACCOUNTS=false` to turn them off locally. Existing demo accounts and their data are never
+> overwritten at start-up; delete `storage/securesign.db` to reset everything. Run `python demo_data/make_demo_data.py` to
 > generate new demo keys (then delete the database so the new public keys are registered).
 
 Use two browser windows (one normal, one private) to be Alice and Bob at the same time:
